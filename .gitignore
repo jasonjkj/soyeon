@@ -15,3 +15,7 @@ config/config.override.yml
 *.jpg
 .env
 soyeon.egg-info/
+
+# Superpowers 过程稿（不入库；docs/ 留给正式文档）
+.superpowers/
+docs/superpowers/
