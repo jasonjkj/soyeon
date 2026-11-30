@@ -23,7 +23,7 @@ git clone https://github.com/jasonjkj/soyeon.git skills/soyeon
 ## 入口（agent 只跑这个）
 
 ```bash
-python3 skills/soyeon/scripts/send.py "<用户原话>"
+python3 skills/soyeon/scripts/enter.py "<用户原话>"   # 或 scripts/send.py
 python3 skills/soyeon/scripts/profile.py --channels
 ```
 
@@ -47,13 +47,13 @@ python3 skills/soyeon/scripts/profile.py --channels
 ## 配置
 
 ```
-config/dirs.example.yaml + providers.example.yaml + config.example.yaml
-  → config/config.yaml（本机，gitignore）
-  → SOYEON_CONFIG / SOYEON_* env
+example → config.yaml → local → override → SOYEON_CONFIG / SOYEON_*
 ```
 
+本地只改差异：`config/config.override.yaml`（gitignore）。单独跑不必先建宿主树（缺省 `.runtime/`）。
+
 ```bash
-export SOYEON_HOME=~/data/soyeon          # 素材根；缺省 $HERMES_HOME/soyeon 或本 skill/.runtime
+export SOYEON_HOME=~/data/soyeon          # 可选；缺省 $HERMES_HOME/soyeon 或本 skill/.runtime
 export SOYEON_BILI_COOKIE=~/secrets/bili.txt
 ```
 

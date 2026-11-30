@@ -5,6 +5,7 @@
 import json
 import os
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -148,6 +149,24 @@ class TestConfig:
         bad.write_text("{not json", encoding="utf-8")
         cfg = config.load_config(str(bad))
         assert cfg["dirs"]["local_photo"].endswith("photo")
+
+    def test_override_yaml_wins(self, tmp_path, monkeypatch):
+        """config.override.yaml 只改差异，盖过 config.yaml。"""
+        monkeypatch.delenv("SOYEON_CONFIG", raising=False)
+        monkeypatch.delenv("HERMES_HOME", raising=False)
+        monkeypatch.setenv("SOYEON_HOME", str(tmp_path / "home"))
+        cfg_dir = Path(config.SKILL_ROOT) / "config"
+        # 用临时 skill 根：把 SKILL_ROOT 指到 tmp 并写分层文件
+        skill = tmp_path / "skill"
+        (skill / "config").mkdir(parents=True)
+        monkeypatch.setattr(config, "SKILL_ROOT", skill)
+        (skill / "config" / "config.yaml").write_text(
+            "intent:\n  remote_words: [旧词]\n", encoding="utf-8")
+        (skill / "config" / "config.override.yaml").write_text(
+            "intent:\n  remote_words: [新词]\n", encoding="utf-8")
+        cfg = config.load_config()
+        assert cfg["intent"]["remote_words"] == ["新词"]
+        assert cfg["chain"] == ["local", "bilibili"]  # 未覆盖键保留 DEFAULT
 
     # ---- B站 cookie 三来源（env > config 路径） ----
     def test_cookie_env_filepath(self, tmp_path, monkeypatch):

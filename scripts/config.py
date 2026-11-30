@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
 """config.py — Skill 配置（碎片 YAML + 本机覆盖 + env）。下载即用，不需 pip。
 
-加载顺序：DEFAULT ← dirs/providers/config.example.yaml ← config.yaml
-         ← $SOYEON_HOME/config.yaml ← SOYEON_CONFIG ← SOYEON_* env
+加载顺序（低→高，dict 深合并，list 整段替换）：
+  DEFAULT
+  ← config/dirs|providers|config.example.yaml
+  ← config/config.yaml
+  ← $SOYEON_HOME/config.yaml
+  ← config/config.local.yaml → config/config.override.yaml
+  ← SOYEON_CONFIG（显式路径）
+  ← SOYEON_* env（目录单项）
 
 B 站 cookie：只认 SOYEON_BILI_COOKIE。
 """
@@ -63,12 +69,14 @@ DEFAULT = {
 
 
 def soyeon_home() -> str:
+    """运行态根：SOYEON_HOME > 宿主 HERMES_HOME/soyeon（若有）> Skill 内 .runtime。"""
     env = os.environ.get(_ENV_HOME)
     if env:
         return os.path.expanduser(env)
     hermes = os.environ.get("HERMES_HOME")
     if hermes:
         return os.path.join(os.path.expanduser(hermes), "soyeon")
+    # 单独跑 Skill：数据落本夹，不强制先建宿主树
     return str(SKILL_ROOT / ".runtime")
 
 
@@ -121,17 +129,24 @@ def _candidate_paths(path: str | None = None) -> list[str]:
     if path:
         return [_expand(path)]
     cfg = SKILL_ROOT / "config"
+    home = Path(soyeon_home())
     out = [
         str(cfg / "dirs.example.yaml"),
         str(cfg / "providers.example.yaml"),
         str(cfg / "config.example.yaml"),
         str(cfg / "config.yaml"),
-        str(Path(soyeon_home()) / "config.yaml"),
+        str(home / "config.yaml"),
+        str(cfg / "config.local.yaml"),
+        str(cfg / "config.local.yml"),
+        str(home / "config.local.yaml"),
+        str(cfg / "config.override.yaml"),
+        str(cfg / "config.override.yml"),
+        str(home / "config.override.yaml"),
     ]
     env = os.environ.get("SOYEON_CONFIG")
     if env:
         out.append(_expand(env))
-    out.append(os.path.join(soyeon_home(), "config.json"))
+    out.append(str(home / "config.json"))
     return out
 
 

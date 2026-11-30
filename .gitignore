@@ -6,6 +6,11 @@ dist/
 .DS_Store
 .runtime/
 config/config.yaml
+config/config.yml
+config/config.local.yaml
+config/config.local.yml
+config/config.override.yaml
+config/config.override.yml
 *.mp4
 *.jpg
 .env
