@@ -1,0 +1,10 @@
+# 目录碎片（可被 config.yaml / SOYEON_* 覆盖）
+# 相对路径按包安装根或 SOYEON_HOME 解析；~ 与绝对路径保持原语义。
+
+dirs:
+  local_photo: "${SOYEON_HOME}/photo"
+  local_video: "${SOYEON_HOME}/video"
+  download: "${SOYEON_HOME}/bili"
+  cache: "${SOYEON_HOME}/cache"
+  frames: "${SOYEON_HOME}/cache/frames"
+  index: "${SOYEON_HOME}/index.json"

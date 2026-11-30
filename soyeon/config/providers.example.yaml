@@ -1,0 +1,30 @@
+# provider 注册表碎片。密钥不在此：B 站 cookie 只用 env SOYEON_BILI_COOKIE。
+
+chain: ["local", "bilibili"]
+
+providers:
+  bilibili:
+    enabled: true
+    entry: "builtin:bilibili"
+    options:
+      search_keywords: ["꽃빵", "GGotBBang"]
+      limit: 3
+      pages: 2
+      sort: "default"
+      preferred_ups: ["lucas爱吃罐罐"]
+      max_seconds: 180
+      quality: "auto"
+      verify:
+        enabled: false
+        entry: "builtin:verify_profile"
+  youtube:
+    enabled: false
+    entry: ""
+    options: {}
+
+snapshot:
+  enabled: true
+  n: 3
+  skip_head: 2
+  quality: 2
+  max_bytes: 2097152

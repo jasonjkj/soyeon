@@ -1,0 +1,12 @@
+# soyeon 装配模板（可公开）
+#
+# 分层：dirs.example.yaml + providers.example.yaml + 本文件
+#      → config.yaml（本机，不入库）→ SOYEON_CONFIG → SOYEON_* env
+# cookie：只设 SOYEON_BILI_COOKIE（内容或本机 jar 路径），本文件不写 cookie。
+
+version: 1
+schema: soyeon-config/3
+
+intent:
+  remote_words: ["最新", "抓", "搜", "B站"]
+  local_words: ["本地", "存的", "现有的"]

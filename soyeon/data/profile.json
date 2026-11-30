@@ -1,0 +1,32 @@
+{
+  "schema": "soyeon-profile/1",
+  "nickname": "昭妍",
+  "name": "정소연 Jeong Soyeon",
+  "aliases": ["So Yeon", "Soyeon", "소연", "꽃빵", "GgotBbang", "GGotBBang", "郑昭妍", "韩国模特", "那位模特", "那位网红", "那个小姐姐"],
+  "facts": {
+    "born": 1997,
+    "hometown": "首尔",
+    "height_cm": 168,
+    "weight_kg": 52,
+    "content": ["lookbook 穿搭", "vlog", "POV 剧情短片", "瑜伽/普拉提", "泳装", "付费写真"],
+    "note": "网络查证（2026-10-19）：YT 主号约 94.9 万订阅、IG 约 60 万粉（model-card 旧值「IG 94万」有误）。数据仅作素材偏好参考。"
+  },
+  "channels": [
+    {"name": "YouTube 主号 GGotBBang TV", "handle": "@ggotbbang_official", "url": "https://www.youtube.com/@ggotbbang_official", "official": true, "grabable": "video+cover", "type": "video"},
+    {"name": "YouTube 子号 Lightup Soyeon", "handle": "@Lightup_Soyeon", "url": "https://www.youtube.com/@Lightup_Soyeon", "official": true, "grabable": "video+cover", "type": "video"},
+    {"name": "YouTube 子号 Soyeon Verse", "handle": "@Soyeon_Verse", "url": "https://www.youtube.com/@Soyeon_Verse", "official": true, "grabable": "video+cover", "type": "video"},
+    {"name": "YouTube 子号 BBANGZ World", "handle": "@BBANGZ_World", "url": "https://www.youtube.com/@BBANGZ_World", "official": true, "grabable": "video+cover", "type": "video"},
+    {"name": "Instagram", "handle": "@soyeon_lightup", "url": "https://www.instagram.com/soyeon_lightup/", "official": true, "grabable": "login_wall", "type": "photo"},
+    {"name": "Instagram 生活号", "handle": "@soyeon_lifestyle", "url": "https://www.instagram.com/soyeon_lifestyle/", "official": true, "grabable": "login_wall", "type": "photo"},
+    {"name": "Linktree 聚合", "url": "https://linktr.ee/ggotbbang", "official": true, "grabable": "yes", "type": "info"},
+    {"name": "Threads", "handle": "@soyeon_lightup", "url": "https://www.threads.com/@soyeon_lightup", "official": true, "grabable": "login_wall", "type": "photo"},
+    {"name": "抖音", "url": "https://www.douyin.com/", "official": true, "grabable": "login_wall", "type": "video"},
+    {"name": "Patreon", "url": "https://www.patreon.com/soyeonjeong", "official": true, "grabable": "paywall", "type": "photo"},
+    {"name": "라이키 LIKEE", "url": "https://likee.com/", "official": true, "grabable": "paywall", "type": "photo"},
+    {"name": "B 站搬运（非官方）", "url": "https://search.bilibili.com/all?keyword=%EA%BD%83%EB%B9%B5", "official": false, "grabable": "video", "type": "video"}
+  ],
+  "data_root": "${SOYEON_HOME}",
+  "grab_note": "抓取需 VPN（WSL 代理）；主源 YouTube 视频+封面，备源 B 站搬运；IG/라이키/Patreon 登录/付费墙只能发链接。VPN 不可达→回退本地素材或发链接，不阻塞。",
+  "verify_prompt": "判断是否为可用真人穿搭素材：1) 真实照片/视频（非插画/截图）2) 主体是年轻亚洲女性、清晰可辨 3) 网红/模特/穿搭/日常风格、最好是单人 4) 韩系穿搭/比基尼/泳装/lookbook 风格加分。输出 JSON:{is_person:bool, is_asian_girl:bool, is_influencer_style:bool, is_single_person:bool, is_soyeon_style:bool, reason:str}",
+  "accept_rule": "is_person=true 且 is_asian_girl=true 且 is_influencer_style=true 即合格；is_soyeon_style 加分不入门槛"
+}
