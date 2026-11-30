@@ -1,26 +1,30 @@
-# soyeon · 配置速查
+# soyeon · 配置
+
+## 下载即用
+
+```bash
+git clone https://github.com/jasonjkj/soyeon.git skills/soyeon
+python3 skills/soyeon/scripts/send.py "昭妍社交信息"
+```
 
 ## 分层
 
 ```
-dirs.example.yaml + providers.example.yaml + config.example.yaml
-  → config.yaml（本机，不入库）或 $SOYEON_HOME/config.yaml
+config/dirs.example.yaml
+config/providers.example.yaml
+config/config.example.yaml
+  → config/config.yaml（本机，不入库）
+  → $SOYEON_HOME/config.yaml
   → SOYEON_CONFIG
-  → SOYEON_* 环境变量
+  → SOYEON_* 
 ```
-
-## env
 
 | 变量 | 用途 | 缺省 |
 |---|---|---|
-| `SOYEON_HOME` | 运行态根 | `$HERMES_HOME/soyeon`（否则包旁 `.runtime/soyeon`） |
+| `SOYEON_HOME` | 运行态根 | `$HERMES_HOME/soyeon` 或 skill 内 `.runtime` |
 | `SOYEON_BILI_COOKIE` | cookie 路径或内容 | 无（480P） |
-| `SOYEON_CONFIG` | 额外覆盖文件 | — |
 | `SOYEON_PHOTO_DIR` 等 | 单目录 | 见 dirs.example |
 
-```bash
-export SOYEON_BILI_COOKIE=~/secrets/bili.txt   # 或直接塞 Netscape 内容
-soyeon-bff "昭妍最新视频"
-```
+YAML 需要 `PyYAML`；不装则跳过 YAML 文件，仍可用 DEFAULT + env。
 
-外部命令：`yt-dlp`、`ffmpeg`。B 站直连，不要挂代理。
+外部：`yt-dlp`、`ffmpeg`；B 站直连。

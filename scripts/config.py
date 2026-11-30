@@ -1,15 +1,10 @@
-"""config.py — soyeon 配置（碎片 YAML + 本机覆盖 + env）。
+#!/usr/bin/env python3
+"""config.py — Skill 配置（碎片 YAML + 本机覆盖 + env）。下载即用，不需 pip。
 
-加载顺序（后者覆盖前者）：
-  DEFAULT
-  ← dirs.example.yaml
-  ← providers.example.yaml
-  ← config.example.yaml
-  ← config/config.yaml（包旁或 SOYEON_HOME，gitignore）
-  ← SOYEON_CONFIG
-  ← SOYEON_* 环境变量
+加载顺序：DEFAULT ← dirs/providers/config.example.yaml ← config.yaml
+         ← $SOYEON_HOME/config.yaml ← SOYEON_CONFIG ← SOYEON_* env
 
-B 站 cookie：**只认** `SOYEON_BILI_COOKIE`（已存在文件路径，或 Netscape 内容）。
+B 站 cookie：只认 SOYEON_BILI_COOKIE。
 """
 from __future__ import annotations
 
@@ -17,9 +12,7 @@ import json
 import os
 from pathlib import Path
 
-import yaml
-
-PKG_ROOT = Path(__file__).resolve().parent
+SKILL_ROOT = Path(__file__).resolve().parents[1]
 _ENV_HOME = "SOYEON_HOME"
 _ENV_COOKIE = "SOYEON_BILI_COOKIE"
 _ENV_DIRS = {
@@ -60,11 +53,7 @@ DEFAULT = {
         "youtube": {"enabled": False, "entry": "", "options": {}},
     },
     "snapshot": {
-        "enabled": True,
-        "n": 3,
-        "skip_head": 2,
-        "quality": 2,
-        "max_bytes": 2097152,
+        "enabled": True, "n": 3, "skip_head": 2, "quality": 2, "max_bytes": 2097152,
     },
     "intent": {
         "remote_words": ["最新", "抓", "搜", "B站"],
@@ -74,14 +63,13 @@ DEFAULT = {
 
 
 def soyeon_home() -> str:
-    """运行态根：SOYEON_HOME > HERMES_HOME/soyeon > 包旁 .runtime/soyeon。"""
     env = os.environ.get(_ENV_HOME)
     if env:
         return os.path.expanduser(env)
     hermes = os.environ.get("HERMES_HOME")
     if hermes:
         return os.path.join(os.path.expanduser(hermes), "soyeon")
-    return str(PKG_ROOT.parent / ".runtime" / "soyeon")
+    return str(SKILL_ROOT / ".runtime")
 
 
 def _expand(value: str) -> str:
@@ -98,7 +86,7 @@ def _expand(value: str) -> str:
 def _resolve_dir(value: str) -> str:
     p = Path(_expand(value))
     if not p.is_absolute():
-        p = PKG_ROOT.parent / p
+        p = SKILL_ROOT / p
     return str(p)
 
 
@@ -109,6 +97,10 @@ def _read(path: str | Path) -> dict:
     try:
         with open(path, encoding="utf-8") as f:
             if path.lower().endswith((".yaml", ".yml")):
+                try:
+                    import yaml
+                except ImportError:
+                    return {}
                 return yaml.safe_load(f) or {}
             return json.load(f) or {}
     except Exception:
@@ -125,25 +117,20 @@ def _merge(base: dict, over: dict) -> dict:
     return out
 
 
-def _fragment_paths() -> list[str]:
-    cfg_dir = PKG_ROOT / "config"
-    return [
-        str(cfg_dir / "dirs.example.yaml"),
-        str(cfg_dir / "providers.example.yaml"),
-        str(cfg_dir / "config.example.yaml"),
-        str(cfg_dir / "config.yaml"),
-        str(Path(soyeon_home()) / "config.yaml"),
-    ]
-
-
 def _candidate_paths(path: str | None = None) -> list[str]:
     if path:
         return [_expand(path)]
-    out = list(_fragment_paths())
+    cfg = SKILL_ROOT / "config"
+    out = [
+        str(cfg / "dirs.example.yaml"),
+        str(cfg / "providers.example.yaml"),
+        str(cfg / "config.example.yaml"),
+        str(cfg / "config.yaml"),
+        str(Path(soyeon_home()) / "config.yaml"),
+    ]
     env = os.environ.get("SOYEON_CONFIG")
     if env:
         out.append(_expand(env))
-    # 兼容旧宿主：SOYEON_HOME/config.json
     out.append(os.path.join(soyeon_home(), "config.json"))
     return out
 
@@ -178,7 +165,6 @@ def ensure_dirs(cfg: dict | None = None) -> dict:
 
 
 def resolve_cookie_path(cfg: dict | None = None) -> str | None:
-    """仅 env `SOYEON_BILI_COOKIE`：已存在文件 → 用该路径；否则当内容写入 cache。"""
     c = cfg or load_config()
     d = c["dirs"]
     env = os.environ.get(_ENV_COOKIE)
@@ -187,7 +173,6 @@ def resolve_cookie_path(cfg: dict | None = None) -> str | None:
     e = _expand(env)
     if os.path.isfile(e):
         return e
-    # 内容形态：含换行/制表符（Netscape）或显式 SESSDATA=
     if ("\\n" in env) or ("\t" in env) or ("\n" in env) or ("SESSDATA=" in env):
         os.makedirs(d["cache"], exist_ok=True)
         content = env.replace("\\n", "\n")
@@ -195,5 +180,4 @@ def resolve_cookie_path(cfg: dict | None = None) -> str | None:
         with open(path, "w", encoding="utf-8") as f:
             f.write(content if content.endswith("\n") else content + "\n")
         return path
-    # 当作路径但文件尚不存在 → 仍返回展开路径（下载侧会判无文件）
     return e

@@ -1,4 +1,5 @@
-"""send.py — 意图解析 + BFF。console: soyeon-bff"""
+#!/usr/bin/env python3
+"""send.py — 意图解析 + BFF。Skill 入口：python3 scripts/send.py "<原话>"。"""
 from __future__ import annotations
 
 import argparse
@@ -8,9 +9,14 @@ import re
 import sys
 from pathlib import Path
 
-from soyeon import bff
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
 
-WORDS = Path(__file__).resolve().parent / "data" / "intent-words.json"
+import bff  # noqa: E402
+from intent import match_intent  # noqa: E402
+
+WORDS = _HERE.parent / "data" / "intent-words.json"
 BV_RE = re.compile(r"BV[0-9A-Za-z]{10}")
 
 NAMES = ("昭妍", "昭颜", "朝颜", "So Yeon", "Soyeon", "소연", "꽃빵", "GgotBbang",
@@ -34,7 +40,6 @@ def parse(text):
     if m:
         return {"action": "video", "mode": "direct", "bvid": m.group(0)}
     data = _words()
-    from agent_utils.intent import match_intent
     rule = match_intent(text, data.get("rules") or [])
     action = rule.get("action") if rule else None
     is_fallback = bool(rule and rule.get("fallback"))
@@ -68,7 +73,7 @@ def send(action, mode="auto", limit=None, order=None, cfg=None):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="soyeon-bff")
+    ap = argparse.ArgumentParser(prog="soyeon-send")
     ap.add_argument("text", help="原话")
     a = ap.parse_args(argv)
     p = parse(a.text)

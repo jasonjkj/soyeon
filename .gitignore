@@ -4,8 +4,9 @@ __pycache__/
 build/
 dist/
 .DS_Store
+.runtime/
 config/config.yaml
 *.mp4
 *.jpg
 .env
-soyeon/config/config.yaml
+soyeon.egg-info/

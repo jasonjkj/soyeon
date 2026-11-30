@@ -1,15 +1,23 @@
+#!/usr/bin/env python3
 """bff.py — soyeon 域统一入口。"""
 from __future__ import annotations
 
 import json
 import os
 import random
+import sys
 from pathlib import Path
 
-from soyeon import bilibili, index as index_mod, snapshot as snapshot_mod
-from soyeon import config as cfg_mod
+_HERE = Path(__file__).resolve().parent
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
 
-PROFILE = Path(__file__).resolve().parent / "data" / "profile.json"
+import bilibili  # noqa: E402
+import config as cfg_mod  # noqa: E402
+import index as index_mod  # noqa: E402
+import snapshot as snapshot_mod  # noqa: E402
+
+PROFILE = _HERE.parent / "data" / "profile.json"
 IMG_EXTS = (".jpg", ".jpeg", ".png", ".webp")
 VID_EXTS = (".mp4", ".mov", ".webm", ".mkv")
 
