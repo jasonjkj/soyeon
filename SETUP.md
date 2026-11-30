@@ -13,7 +13,7 @@ dirs.example.yaml + providers.example.yaml + config.example.yaml
 
 | 变量 | 用途 | 缺省 |
 |---|---|---|
-| `SOYEON_HOME` | 运行态根 | `$HERMES_HOME/soyeon` 或 `~/.hermes/soyeon` |
+| `SOYEON_HOME` | 运行态根 | `$HERMES_HOME/soyeon`（否则包旁 `.runtime/soyeon`） |
 | `SOYEON_BILI_COOKIE` | cookie 路径或内容 | 无（480P） |
 | `SOYEON_CONFIG` | 额外覆盖文件 | — |
 | `SOYEON_PHOTO_DIR` 等 | 单目录 | 见 dirs.example |

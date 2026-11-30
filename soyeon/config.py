@@ -74,14 +74,14 @@ DEFAULT = {
 
 
 def soyeon_home() -> str:
-    """运行态根：SOYEON_HOME > HERMES_HOME/soyeon > ~/.hermes/soyeon。"""
+    """运行态根：SOYEON_HOME > HERMES_HOME/soyeon > 包旁 .runtime/soyeon。"""
     env = os.environ.get(_ENV_HOME)
     if env:
         return os.path.expanduser(env)
     hermes = os.environ.get("HERMES_HOME")
     if hermes:
         return os.path.join(os.path.expanduser(hermes), "soyeon")
-    return os.path.expanduser("~/.hermes/soyeon")
+    return str(PKG_ROOT.parent / ".runtime" / "soyeon")
 
 
 def _expand(value: str) -> str:

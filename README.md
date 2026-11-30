@@ -41,7 +41,7 @@ lines, rc = bff.send_asset("video", mode="local")
 
 | 变量 | 用途 |
 |---|---|
-| `SOYEON_HOME` | 运行态根（缺省 `$HERMES_HOME/soyeon` 或 `~/.hermes/soyeon`） |
+| `SOYEON_HOME` | 运行态根（缺省 `$HERMES_HOME/soyeon`，否则包旁 `.runtime/soyeon`） |
 | `SOYEON_BILI_COOKIE` | **唯一** cookie 来源：jar 路径或 Netscape 内容 |
 | `SOYEON_PHOTO_DIR` 等 | 单目录覆盖 |
 | `SOYEON_CONFIG` | 额外 YAML/JSON |
